@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CamFX Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">CREATIVE IMAGE WORKSPACE</p>
+            <h1>CamFX <span>Studio</span></h1>
+        </div>
+        <span class="version">BETA 1.0</span>
+    </header>
+
+    <main class="layout">
+        <section class="preview-card">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PREVIEW</p>
+                    <h2>Your canvas</h2>
+                </div>
+                <span id="imageStatus" class="status">No image selected</span>
+            </div>
+
+            <div class="canvas-wrap" id="canvasWrap">
+                <div class="empty-state" id="emptyState">
+                    <div class="upload-icon">＋</div>
+                    <h3>Start with a photo</h3>
+                    <p>Upload an image from your computer to try the filters.</p>
+                    <label class="button primary" for="imageInput">Choose image</label>
+                </div>
+                <canvas id="canvas" hidden></canvas>
+            </div>
+
+            <div class="preview-footer">
+                <span>Edits are processed in your browser.</span>
+                <button id="downloadBtn" class="button primary" disabled>Download image</button>
+            </div>
+        </section>
+
+        <aside class="controls-card">
+            <p class="eyebrow">TOOLS</p>
+            <h2>Image controls</h2>
+
+            <label class="button secondary upload-button" for="imageInput">＋ Upload another image</label>
+            <input id="imageInput" type="file" accept="image/*" hidden>
+
+            <div class="control-group">
+                <h3>Color filters</h3>
+                <div class="filter-grid">
+                    <button class="filter-button active" data-filter="normal">Normal</button>
+                    <button class="filter-button" data-filter="grayscale">Grayscale</button>
+                    <button class="filter-button" data-filter="sepia">Sepia</button>
+                    <button class="filter-button" data-filter="vintage">Vintage</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Adjustments</h3>
+                <label class="slider-label" for="brightness">
+                    <span>Brightness</span><output id="brightnessValue">100%</output>
+                </label>
+                <input id="brightness" type="range" min="0" max="200" value="100">
+
+                <label class="slider-label" for="contrast">
+                    <span>Contrast</span><output id="contrastValue">100%</output>
+                </label>
+                <input id="contrast" type="range" min="0" max="200" value="100">
+
+                <label class="slider-label" for="saturation">
+                    <span>Saturation</span><output id="saturationValue">100%</output>
+                </label>
+                <input id="saturation" type="range" min="0" max="200" value="100">
+            </div>
+
+            <button id="resetBtn" class="button reset-button" disabled>Reset adjustments</button>
+            <p class="privacy-note">🔒 Your selected image stays on this device. CamFX does not upload it to a server.</p>
+        </aside>
+    </main>
+
+    <footer>CamFX Studio · Learning project</footer>
+    <script src="script.js"></script>
+</body>
+</html>
